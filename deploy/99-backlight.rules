@@ -1,0 +1,2 @@
+# let the video group (user admin) switch the display backlight
+SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys%p/bl_power", RUN+="/bin/chmod g+w /sys%p/bl_power"

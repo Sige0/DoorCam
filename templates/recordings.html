@@ -35,6 +35,7 @@
         {% for rec in recordings %}
             <article class="recording">
                 <video controls preload="none"
+                       {% if kiosk %}controlslist="nodownload" disablepictureinpicture{% endif %}
                        poster="{{ url_for('recording_file', name=rec.image) }}"
                        src="{{ url_for('recording_file', name=rec.video) }}"></video>
                 <div class="recording-info">
@@ -61,5 +62,12 @@
     {% for msg in get_flashed_messages() %}
         <p class="toast">{{ msg }}</p>
     {% endfor %}
+
+    {% if kiosk %}
+        <script>
+            // no long-press menu on the display, it could lead out of the kiosk
+            document.addEventListener("contextmenu", (event) => event.preventDefault());
+        </script>
+    {% endif %}
 </body>
 </html>

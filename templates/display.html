@@ -49,6 +49,9 @@
         const awayOn = document.getElementById("away-on");
         const wake = document.getElementById("wake");
 
+        // no long-press menu, it could lead out of the kiosk
+        document.addEventListener("contextmenu", (event) => event.preventDefault());
+
         // every touch keeps the screen on
         document.addEventListener("pointerdown", () => {
             fetch("{{ url_for('display_wake') }}", { method: "POST" });
