@@ -13,6 +13,8 @@ Selbstgebaute Türkamera mit einem Raspberry Pi 5. Entstanden als Schulprojekt (
 - Abwesend-Modus: Bei Bewegung kommt eine E-Mail mit Foto
 - Alles bleibt lokal, keine Cloud. Es wird kein Ton aufgenommen
 
+Wie der Code funktioniert, ist in [docs/code-erklaert.md](docs/code-erklaert.md) auch für Nicht-Programmierer erklärt.
+
 ## Hardware
 
 - Raspberry Pi 5 mit Raspberry Pi OS (64-bit, Desktop)
