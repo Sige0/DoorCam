@@ -8,6 +8,9 @@ User=admin
 WorkingDirectory=/home/admin/DoorCam
 ExecStart=/home/admin/DoorCam/.venv/bin/python app.py
 Environment=PYTHONUNBUFFERED=1
+# needed to switch the display on/off with wlopm
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=WAYLAND_DISPLAY=wayland-0
 Restart=on-failure
 RestartSec=5
 

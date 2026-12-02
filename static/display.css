@@ -134,3 +134,13 @@ body {
 .away[hidden] {
     display: none;
 }
+
+/* invisible layer while the screen is off */
+.wake {
+    position: fixed;
+    inset: 0;
+}
+
+.wake[hidden] {
+    display: none;
+}

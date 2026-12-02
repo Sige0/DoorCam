@@ -17,6 +17,7 @@ from motion import MotionDetector
 from notify import Notifier
 from recorder import (RECORDINGS_DIR, Recorder, delete_recording, is_recording_file,
                       list_recordings, storage_info)
+from screen import Screen
 
 load_dotenv(override=True)  # .env wins over old terminal variables
 
@@ -60,6 +61,9 @@ away = AwayMode()
 
 notifier = Notifier(camera, motion, away)
 notifier.start()
+
+screen = Screen(motion)
+screen.start()
 
 
 def generate_frames():
@@ -124,7 +128,7 @@ def stream():
 @app.route("/status")
 @login_or_kiosk
 def status():
-    return jsonify(motion=motion.active, away=away.status())
+    return jsonify(motion=motion.active, away=away.status(), screen=screen.is_on)
 
 
 @app.route("/away", methods=["POST"])
@@ -190,6 +194,13 @@ def display_away_on():
     away.turn_on()  # display can only turn it on, off needs the login
     flash(f"Abwesend-Modus startet in {away.delay} s")
     return redirect(url_for("display"))
+
+
+@app.route("/display/wake", methods=["POST"])
+def display_wake():
+    local_only()
+    screen.wake()
+    return "", 204
 
 
 @app.route("/display/stream")

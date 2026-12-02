@@ -24,6 +24,9 @@
 
     <div class="away" id="away" hidden></div>
 
+    <!-- catches the first touch while the screen is off -->
+    <div class="wake" id="wake" hidden></div>
+
     {% for msg in get_flashed_messages() %}
         <p class="toast">{{ msg }}</p>
     {% endfor %}
@@ -44,6 +47,13 @@
         // away mode badge, top right
         const away = document.getElementById("away");
         const awayOn = document.getElementById("away-on");
+        const wake = document.getElementById("wake");
+
+        // every touch keeps the screen on
+        document.addEventListener("pointerdown", () => {
+            fetch("{{ url_for('display_wake') }}", { method: "POST" });
+        });
+        wake.onclick = () => wake.hidden = true;
 
         async function updateStatus() {
             try {
@@ -51,6 +61,7 @@
                 const data = await response.json();
                 away.hidden = !data.away.on;
                 awayOn.hidden = data.away.on;  // button only while off
+                wake.hidden = data.screen;
                 away.classList.toggle("active", data.away.active);
                 away.textContent = data.away.active
                     ? "Abwesend aktiv"
