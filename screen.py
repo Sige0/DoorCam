@@ -46,7 +46,7 @@ class Screen:
         """Touch on the display: turn on right away and restart the timer."""
         self.last_activity = time.time()
         if self.path and not self.is_on:
-            self._switch(True)
+            self._switch(True, "touch")
 
     def _loop(self):
         while True:
@@ -55,12 +55,12 @@ class Screen:
 
             idle = time.time() - self.last_activity
             if idle < self.off_seconds and not self.is_on:
-                self._switch(True)
+                self._switch(True, "motion")
             elif idle >= self.off_seconds and self.is_on:
-                self._switch(False)
+                self._switch(False, "no activity")
             time.sleep(CHECK_SECONDS)
 
-    def _switch(self, on):
+    def _switch(self, on, reason):
         with self.lock:
             if self.is_on == on:
                 return  # other thread was faster
@@ -77,7 +77,7 @@ class Screen:
 
             self.last_error = None
             self.is_on = on
-            log.info("Screen %s", "on" if on else "off")
+            log.info("Screen %s (%s)", "on" if on else "off", reason)
 
 
 if __name__ == "__main__":
@@ -90,8 +90,8 @@ if __name__ == "__main__":
 
     screen = Screen(NoMotion())
     if screen.path:
-        screen._switch(False)
+        screen._switch(False, "test")
         time.sleep(3)
-        screen._switch(True)
+        screen._switch(True, "test")
     else:
         print("No backlight found")

@@ -10,6 +10,7 @@ CHROMIUM = [
     "--noerrdialogs",
     "--disable-infobars",
     "--no-first-run",
+    "--disable-gpu",  # GPU drawing gave a white screen on the Pi
     "--hide-crash-restore-bubble",  # no "restore pages?" after a crash
     "--disable-pinch",  # no zooming on the touch screen
     "--overscroll-history-navigation=0",  # no swipe back
