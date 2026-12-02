@@ -163,7 +163,7 @@ def recording_file(name):
 
 
 @app.route("/recordings/<name>/delete", methods=["POST"])
-@login_or_kiosk
+@login_required  # not on the display, only with login
 def delete_file(name):
     if delete_recording(name):
         flash("Aufnahme gelöscht")

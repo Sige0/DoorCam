@@ -45,11 +45,11 @@
                     <div class="recording-actions">
                         {% if not kiosk %}
                             <a class="button" href="{{ url_for('recording_file', name=rec.video, download=1) }}">Download</a>
+                            <form method="post" action="{{ url_for('delete_file', name=rec.video) }}"
+                                  onsubmit="return confirm('Diese Aufnahme wirklich löschen?')">
+                                <button class="danger" type="submit">Löschen</button>
+                            </form>
                         {% endif %}
-                        <form method="post" action="{{ url_for('delete_file', name=rec.video) }}"
-                              onsubmit="return confirm('Diese Aufnahme wirklich löschen?')">
-                            <button class="danger" type="submit">Löschen</button>
-                        </form>
                     </div>
                 </div>
             </article>
